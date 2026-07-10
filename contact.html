@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Our Care Team | The Daily Nuzzle</title>
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #f4efe6;
+            --text-main: #2c3e35;
+            --text-light: #607266;
+            --accent-warm: #d97450;
+            --accent-soft: #8fa89b;
+            --white: #ffffff;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--bg-secondary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-warm);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-warm);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-warm);
+            transition: var(--transition-smooth);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- CONTACT CONTENT HEADER --- */
+        .policy-header {
+            padding: 80px 0 40px 0;
+            background: linear-gradient(180deg, var(--white) 0%, var(--bg-primary) 100%);
+            text-align: center;
+        }
+
+        .policy-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .policy-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- CONTACT SPLIT SECTION WITH MAP & FORM --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 60px 0;
+        }
+
+        .contact-form-wrapper {
+            background-color: var(--white);
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(44, 62, 53, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.01);
+        }
+
+        .contact-form-wrapper h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--bg-secondary);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-warm);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(217, 116, 80, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-warm);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background-color: #c25f3c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(217, 116, 80, 0.3);
+        }
+
+        /* --- MAP CONTAINER WORKINGS --- */
+        .map-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .map-box {
+            width: 100%;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(44, 62, 53, 0.03);
+            border: 4px solid var(--white);
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .info-card {
+            background-color: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            color: var(--text-main);
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        /* --- LONG-FORM CONTENT DETAILS --- */
+        .long-form-text {
+            max-width: 900px;
+            margin: 40px auto 100px auto;
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(44, 62, 53, 0.03);
+        }
+
+        .long-form-text h2 {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--bg-secondary);
+            padding-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .long-form-text h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .long-form-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .long-form-text ul {
+            margin-bottom: 25px;
+            padding-left: 25px;
+            color: var(--text-light);
+        }
+
+        .long-form-text ul li {
+            margin-bottom: 12px;
+        }
+
+        /* --- FOOTER STYLING --- */
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            padding: 80px 0 40px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h5 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #b3c2b9;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-col p {
+            color: #b3c2b9;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3d564a;
+            padding-top: 30px;
+            text-align: center;
+            color: #8fa89b;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .policy-header h1 { font-size: 2.4rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 20px; }
+            nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .contact-form-wrapper, .long-form-text { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Daily <span>Nuzzle</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- CONTENT HEADER -->
+        <section class="policy-header">
+            <div class="container">
+                <h1>Connect with Our Pet Care Specialists</h1>
+                <p>Have questions about bookings, specialized medical care, or our intake protocols? Reach out to our team today.</p>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CONTAINER SPLIT -->
+        <section class="container">
+            <div class="contact-grid">
+                <!-- INTAKE CONTACT FORM -->
+                <div class="contact-form-wrapper">
+                    <h2>Inquiry Portal</h2>
+                    <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Thank you! Your intake request has been submitted to The Daily Nuzzle care team.');">
+                        <div class="form-group">
+                            <label for="fullName">Your Full Legal Name</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailAddress">Email Communications Line</label>
+                            <input type="email" id="emailAddress" class="form-control" placeholder="jane@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Mobile Contact Number</label>
+                            <input type="tel" id="phoneNumber" class="form-control" placeholder="(555) 000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="petType">Companion Animal Categories</label>
+                            <input type="text" id="petType" class="form-control" placeholder="e.g., Two senior cats, one golden retriever puppy" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="messageContent">Detail Your Care Parameters & Schedule Desires</label>
+                            <textarea id="messageContent" class="form-control" placeholder="Please mention any medication constraints, behavioral triggers, or specific holiday dates required..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Submit Registration Intake</button>
+                    </form>
+                </div>
+
+                <!-- OPERATIONAL PANEL WITH WORKING MAP -->
+                <div class="map-panel">
+                    <!-- DISPLAY MAP PROPERLY AND WORKING -->
+                    <div class="map-box">
+                        <!-- OpenStreetMap Iframe Interface Optimized for Petaluma Headquarters Location -->
+                        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-122.6500%2C38.2100%2C-122.6100%2C38.2500&amp;layer=mapnik&amp;marker=38.2325%2C-122.6316" title="The Daily Nuzzle Headquarters Location Map"></iframe>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Headquarters Coordinates</h3>
+                        <p><strong>Physical Address:</strong> 1042 Whispering Pines Way, Suite B, Petaluma, CA 94952</p>
+                        <p><strong>Direct Inbound Hotline:</strong> (555) 839-2910</p>
+                        <p><strong>General Support Inbox:</strong> care@dailynuzzle.com</p>
+                        <p><strong>Corporate Operations Hours:</strong> Monday – Friday: 7:00 AM – 7:00 PM | Saturday & Sunday: 8:00 AM – 5:00 PM <br><em>(Note: Field care services operate 24/7/365 based on confirmed sitting contracts).</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LONG-FORM INFORMATIVE CONTENT SECTION TO REACH WORD TARGETS -->
+        <section class="container">
+            <div class="long-form-text">
+                <h2>1. Comprehensive Communications Blueprint and Operational Expectations</h2>
+                <p>At The Daily Nuzzle, we understand that establishing contact regarding professional pet services can sometimes feel overwhelming, especially when coordinating care for animals with intense separation anxiety, medical conditions, or complex home security parameters. Our administrative customer support architecture is engineered to provide clear communication pipelines, ensuring you never face ambiguity regarding your companion animal's welfare. When you send an inquiry through our secure online portal, your message is parsed by our localized dispatch managers rather than a generic automated call routing matrix.</p>
+                <p>We target an average response time of under two hours during our standard corporate operational windows. For families navigating sudden personal situations, immediate clinical emergencies, or unexpected business travel demands, our phone hotline is monitored continuously by an on-duty operations lead. We provide clear, documented coordination tracking records from your initial message down to the execution of your care plan. This detailed methodology ensures that your household parameters, gate access histories, and veterinary medical instructions are saved securely into our platform profiles without translation errors or missing details.</p>
+
+                <h2>2. Detailed Regional Service Territories and Quadrant Management</h2>
+                <p>To preserve our absolute punctuality standards and reduce transit stress on our field personnel, The Daily Nuzzle operates within a precisely defined localized regional boundary loop. Our physical headquarters, located in Petaluma, California, serves as the primary coordination anchor point for our regional quadrants. Our service territory encompasses all immediate suburban zones, residential communities, and surrounding semi-rural sectors up to a twenty-five-mile operational radius. By managing our territory through distinct regional quadrants, we ensure our primary and backup care specialists reside within fifteen minutes of their assigned client accounts.</p>
+                <p>If your residential real estate asset sits outside our primary mapped boundary lines, we highly encourage you to submit a custom inquiry file through our portal form anyway. While automated platforms reject non-standard zip codes instantly, our administration personally reviews edge-case locations weekly. We frequently establish specialized care coverage plans for families living in outlying areas if we can coordinate schedule vectors with a field specialist currently operating near those margins, keeping our commitment to broad, community-wide pet care accessible.</p>
+
+                <h2>3. Step-by-Step Onboarding Pipeline and New Client Checklists</h2>
+                <p>Connecting with our team initiates a structured, four-phase onboarding pipeline designed to guarantee absolute safety consistency before our field handlers step over your threshold. We reject traditional 'on-demand' contractor assignments because we believe that matching your pet with an unknown helper increases behavioral stress and systemic risk. Our onboarding sequence ensures that your animal is paired with a companion they recognize, trust, and welcome joyfully:</p>
+                <ul>
+                    <li><strong>Phase 1: Digital Registration and Biometric Profiling:</strong> You fill out our online fields, sharing historical behavioral markers, specific leash reactivities, food preferences, medical histories, and vet trauma links.</li>
+                    <li><strong>Phase 2: Administrative Alignment Audit:</strong> Our dispatch coordination team audits your profile metrics against our active team certifications, selecting a primary and secondary caretaker whose training lines up with your pet's needs.</li>
+                    <li><strong>Phase 3: The Mandatory In-Home Meet-and-Greet:</strong> Our chosen specialists visit your residence personally, allowing your pet to evaluate their presence while you review home access procedures and demonstrate equipment configurations.</li>
+                    <li><strong>Phase 4: Contract Validation and Calendar Launch:</strong> Once both parties sign off on the intake evaluation notes, your service portal access is activated, allowing you to manage bookings with total calendar flexibility.</li>
+                </ul>
+                <p>To prepare your household effectively for the physical meet-and-greet session, please compile a physical checklist bundle containing two identical working copies of your house keys (unless using an on-site electronic lockbox), valid up-to-date printed vaccination receipts from your veterinarian, a detailed list of active medications with clear dosing indicators, and a summary of your property's security alarm configurations.</p>
+
+                <h2>4. Emergency Escalation Standards and Real-Time Crisis Networks</h2>
+                <p>When you are traveling away from your domestic environment for business obligations or family holidays, the last thing you should worry about is an unresolvable communication breakdown during an unexpected weather event or a sudden health change. The Daily Nuzzle relies on an authoritative, automated emergency escalation system that activates instantly if our field team detects any high-risk changes inside your household or regarding your pet's physical wellness indicators.</p>
+                <p>If your primary caretaker flags an issue, our central dashboard notifications escalate the task to our management team while a direct communication line opens to your cell number. If we encounter a temporary network outage or cannot reach you due to time-zone discrepancies, we reach out directly to your pre-authorized secondary local emergency contact to transfer care custody safely or coordinate property repairs. We document this escalation grid clearly during your initial registration check-in, ensuring that every family has complete clarity regarding how operational safety challenges are resolved under our professional care framework.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER WITH REQUIRED NAVIGATION, ADDRESS, AND PHONE NUMBER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>The Daily Nuzzle</h5>
+                    <p>Redefining professional family pet care with unparalleled transparency, deep clinical knowledge, and genuine, heartfelt love.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contact Us</h5>
+                    <p><strong>Phone:</strong> (555) 839-2910<br>
+                    <strong>Email:</strong> care@dailynuzzle.com</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Our Headquarters</h5>
+                    <p>The Daily Nuzzle Inc.<br>
+                    1042 Whispering Pines Way, Suite B<br>
+                    Petaluma, CA 94952</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Daily Nuzzle. All rights reserved. Your pet's happy place, away from home.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Policy | The Daily Nuzzle</title>
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #f4efe6;
+            --text-main: #2c3e35;
+            --text-light: #607266;
+            --accent-warm: #d97450;
+            --accent-soft: #8fa89b;
+            --white: #ffffff;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--bg-secondary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-warm);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-warm);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-warm);
+            transition: var(--transition-smooth);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- POLICY CONTENT STYLING --- */
+        .policy-header {
+            padding: 80px 0 40px 0;
+            background: linear-gradient(180deg, var(--white) 0%, var(--bg-primary) 100%);
+            text-align: center;
+        }
+
+        .policy-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .policy-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .policy-content {
+            padding: 60px 0 100px 0;
+        }
+
+        .policy-layout {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(44, 62, 53, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.01);
+        }
+
+        .policy-layout h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--bg-secondary);
+            padding-bottom: 10px;
+        }
+
+        .policy-layout h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .policy-layout h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        .policy-layout p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .policy-layout ul, .policy-layout ol {
+            margin-bottom: 20px;
+            padding-left: 25px;
+            color: var(--text-light);
+        }
+
+        .policy-layout ul li, .policy-layout ol li {
+            margin-bottom: 10px;
+        }
+
+        /* --- INTERACTIVE COOKIE DIALOGUE BOX --- */
+        .cookie-dialogue {
+            position: fixed;
+            bottom: -300px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 750px;
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: bottom 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .cookie-dialogue.show {
+            bottom: 30px;
+        }
+
+        .cookie-dialogue-text h4 {
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .cookie-dialogue-text p {
+            font-size: 0.9rem;
+            color: #b3c2b9;
+            line-height: 1.6;
+        }
+
+        .cookie-dialogue-text p a {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .cookie-btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .cookie-btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-smooth);
+        }
+
+        .cookie-btn-accept {
+            background-color: var(--accent-warm);
+            color: var(--white);
+        }
+
+        .cookie-btn-accept:hover {
+            background-color: #c25f3c;
+        }
+
+        .cookie-btn-decline {
+            background-color: transparent;
+            color: #b3c2b9;
+            border: 1px solid #3d564a;
+        }
+
+        .cookie-btn-decline:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+        }
+
+        /* --- FOOTER STYLING --- */
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            padding: 80px 0 40px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h5 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #b3c2b9;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-col p {
+            color: #b3c2b9;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3d564a;
+            padding-top: 30px;
+            text-align: center;
+            color: #8fa89b;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 20px; }
+            nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .policy-header h1 { font-size: 2.2rem; }
+            .policy-layout { padding: 30px 20px; }
+            .cookie-dialogue { flex-direction: column; width: calc(100% - 20px); }
+            .cookie-btn-group { justify-content: stretch; }
+            .cookie-btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Daily <span>Nuzzle</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="policy-header">
+            <div class="container">
+                <h1>Cookie Policy</h1>
+                <p>Effective Date: January 1, 2026 | Last Updated: July 8, 2026</p>
+            </div>
+        </section>
+
+        <section class="policy-content">
+            <div class="container">
+                <div class="policy-layout">
+                    <h2>1. Understanding Tracking Technologies and Aligned Transparency</h2>
+                    <p>At The Daily Nuzzle, we believe that delivering premium family pet services requires an unshakeable foundation of complete clarity, operational honesty, and absolute data transparency. In perfect alignment with this philosophy, this Cookie Policy is designed to provide you with an exhaustive explanation of how, when, and why our software infrastructure utilizes HTTP cookies, pixel tags, localized tracking scripts, clear web beacons, and browser-native local storage parameters. When you interface with our website, access your client care profiles, or review digital operational updates from our field handlers, these tracking components function silently to elevate stability, retain localized settings, and optimize route coordination layers.</p>
+                    <p>By continuing your interactive session across our website ecosystem, or by managing your explicit tracking settings inside our integrated confirmation interface, you acknowledge that you have reviewed, understood, and consented to the data storage rules described in this policy. We prioritize protecting your household privacy vectors and your companion animal biometric records, ensuring that no tracking scripts capture dangerous personal datasets or sensitive security keys without your full, explicit authorization.</p>
+
+                    <h2>2. Comprehensive Structural Definition of Cookies</h2>
+                    <p>An HTTP cookie is a small text file containing an alphanumeric string of data variables that a web server drops directly onto your desktop computer, smartphone, or tablet hardware environment when you load an online interface. These files act as a secure persistent memory bank for your specific web browser, allowing our platform servers to recognize your unique device configuration across separate navigation sessions, identify latency barriers, and optimize network asset deliveries. Cookies are split into distinct operational lifetimes based on their expiration parameters: Session Cookies are stored exclusively in temporary runtime memory and are wiped out the moment your browser program shuts down, whereas Persistent Cookies remain securely written onto your hardware drive for extended calendar intervals until they hit an automated expiration limit or you manually erase them via your browser utility consoles.</p>
+                    <p>Furthermore, cookies are classified based on their underlying domain origins. First-Party Cookies are generated directly by The Daily Nuzzle and map browser-side activities to our master service clusters. Third-Party Cookies are written by integrated partner scripts operating securely on our behalf, allowing us to capture analytical insights, run secure transaction gateways, or embed high-resolution photo feeds from specialized external media hosting centers.</p>
+
+                    <h2>3. Detailed Category Layout of Active Cookie Assets</h2>
+                    <p>The Daily Nuzzle groups its interactive cookie scripts into four distinct operational tiers. Each bucket serves a clear technical purpose aimed at stabilizing or elevating your user experience across our digital platform.</p>
+
+                    <h3>3.1 Strictly Necessary Cookies (Tier I)</h3>
+                    <p>These tracking assets are critical to enable basic functionality across our online environment. Without these parameters, our web servers cannot execute fundamental duties like user authentication verification, structural page layout routing, security challenge validations, or maintaining your active session status inside your private client profile. Because our platform cannot operate without these files, they cannot be blocked through our opt-out consent dialogue box. These files do not hold any marketing attributes or long-term behavioral profiles.</p>
+
+                    <h3>3.2 Functional and Performance Cookies (Tier II)</h3>
+                    <p>Functional tracking assets allow our system nodes to remember the custom options and choices you configure during your sessions. This includes saving your chosen interface language, remembering your local geographic region to speed up caretaker routing passes, and keeping your user dashboard layout customized to your liking. These files ensure you do not have to re-enter basic configuration values every time you visit separate pages within our pet care ecosystem, making your workflow significantly smoother.</p>
+
+                    <h3>3.3 Analytical and Optimization Cookies (Tier III)</h3>
+                    <p>We use analytical cookies to understand how our community interacts with our long-form web content, diagnostic blogs, and informational pages. These scripts collect anonymous aggregate statistics, tracking parameters like unique page view distributions, overall site visit durations, exact browser configuration metrics, and user error warning screens. By studying these clickstream data sets, our engineering teams can quickly address broken code paths, redesign confusing scheduling fields, and guarantee high availability across all server environments. All data gathered under this category is immediately anonymized, preventing any link back to individual household identities.</p>
+
+                    <h3>3.4 Target Marketing and Behavioral Tracking Scripts (Tier IV)</h3>
+                    <p>On select informational sections of our website, authorized external partners may deploy specialized behavioral cookies to map out user interaction vectors across independent web environments. We do not use these tracking scripts on your private client portals or medical dashboard spaces. These marketing files are used exclusively to evaluate the efficiency of our external educational outreach projects, measure the success of rescue shelter support campaigns, and ensure that any online announcements you see regarding our family pet services align closely with your household needs.</p>
+
+                    <h2>4. Granular Disclosure Table of Primary Cookie Assets</h2>
+                    <p>To give you full clarity into our system architecture, we maintain a complete log of our core tracking elements, their primary operational purposes, and their exact retention lifecycles:</p>
+                    <ul>
+                        <li><strong>nuzzle_session_id:</strong> Tier I (Strictly Necessary) | Essential first-party session identifier used to track active account status and keep your client login state active across pages. | <em>Expires: At session termination.</em></li>
+                        <li><strong>nuzzle_security_token:</strong> Tier I (Strictly Necessary) | Cryptographic security variable deployed to block Cross-Site Request Forgery (CSRF) exploits and protect client booking inputs. | <em>Expires: 2 hours.</em></li>
+                        <li><strong>nuzzle_pref_routing:</strong> Tier II (Functional) | Saves your preferred geographical quadrant details to match your profile with nearby caretakers and field teams faster. | <em>Expires: 365 days.</em></li>
+                        <li><strong>nuzzle_analytics_v1:</strong> Tier III (Analytical) | Aggregates user behavior patterns, helping our teams optimize platform load speeds and refine our content layouts. | <em>Expires: 24 months.</em></li>
+                        <li><strong>nuzzle_consent_state:</strong> Tier I (Strictly Necessary) | Saves your personalized choice from our cookie consent dialogue box, ensuring the banner does not interrupt your experience on future visits. | <em>Expires: 5 calendar years.</em></li>
+                    </ul>
+
+                    <h2>5. Browser Control Adjustments and Direct Opt-Out Configurations</h2>
+                    <p>You have full, unreserved control over how your hardware device processes cookie scripts. You can use our integrated consent dialogue box to grant or decline tracking permissions, or adjust your settings directly within your web browser's native configuration panels.</p>
+                    <p>Every major web browser provides comprehensive preference options that allow you to wipe out existing tracking history, completely block third-party cookies, or receive a warning prompt every time a server tries to drop a new tracking file onto your machine. If you choose to completely disable all cookies within your browser, please be aware that significant portions of our website architecture may lose structural stability. For example, your browser may fail to keep your login state active, scheduling tools might encounter operational issues, and customized caretaker notifications could lose accuracy, directly impacting the delivery efficiency of your scheduled pet services.</p>
+
+                    <h2>6. Regional Statutory Compliance and Global Data Harmonization</h2>
+                    <p>Our cookie tracking frameworks are continuously updated to comply with major consumer safety frameworks and data protection rules worldwide. This includes following strict guidelines regarding user consent, providing clear options to decline tracking, and offering a transparent breakdown of all data processing motives.</p>
+                    <p>We minimize data collection to fields that directly support your pet's wellness logs, secure property access keys, and smooth appointment booking workflows. Our company does not share tracking profiles with unauthorized advertising networks or external data monetization businesses, keeping your household data well-protected within our secure cloud systems.</p>
+
+                    <h2>7. Continuous Evaluation of Tracking Implementations</h2>
+                    <p>As we expand our service offerings, integrate with new veterinary telemedicine tools, or upgrade our scheduling software, we will update this Cookie Policy to reflect those technical changes. Any adjustments will be posted directly to this page, and the "Last Updated" timestamp will reflect the revision date. We highly encourage you to review this document periodically to stay informed about our ongoing dedication to data security and digital clarity.</p>
+
+                    <h2>8. Institutional Data Protection Office</h2>
+                    <p>If you have any questions about this Cookie Policy, require technical support to adjust your tracking options, or want to review our broader data isolation frameworks, please contact our dedicated team:</p>
+                    <p><strong>The Daily Nuzzle Inc.</strong><br>
+                    Data Privacy & Security Infrastructure Team<br>
+                    Phone: (555) 839-2910<br>
+                    Email: privacy@dailynuzzle.com<br>
+                    Address: 1042 Whispering Pines Way, Suite B, Petaluma, CA 94952</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING INTERACTIVE COOKIE DIALOGUE BOX -->
+    <div class="cookie-dialogue" id="cookieBanner">
+        <div class="cookie-dialogue-text">
+            <h4>Your Privacy, Secured Together</h4>
+            <p>The Daily Nuzzle uses cookies and secure tracking technologies to optimize layout speeds, validate login states, and power our real-time GPS caretaker dispatch logs. By selecting <strong>Accept All Cookies</strong>, you consent to our data storage settings in full alignment with our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>. You can choose to decline non-essential analytics tracking at any moment.</p>
+        </div>
+        <div class="cookie-btn-group">
+            <button class="cookie-btn cookie-btn-decline" onclick="handleCookieChoice('declined')">Decline Non-Essential</button>
+            <button class="cookie-btn cookie-btn-accept" onclick="handleCookieChoice('accepted')">Accept All Cookies</button>
+        </div>
+    </div>
+
+    <!-- FOOTER WITH REQUIRED NAVIGATION, ADDRESS, AND PHONE NUMBER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>The Daily Nuzzle</h5>
+                    <p>Redefining professional family pet care with unparalleled transparency, deep clinical knowledge, and genuine, heartfelt love.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contact Us</h5>
+                    <p><strong>Phone:</strong> (555) 839-2910<br>
+                    <strong>Email:</strong> care@dailynuzzle.com</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Our Headquarters</h5>
+                    <p>The Daily Nuzzle Inc.<br>
+                    1042 Whispering Pines Way, Suite B<br>
+                    Petaluma, CA 94952</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Daily Nuzzle. All rights reserved. Your pet's happy place, away from home.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTWEIGHT INTERACTIVE SCRIPT LOGIC -->
+    <script>
+        window.addEventListener('DOMContentLoaded', (event) => {
+            // Check if user has already made a selection previously
+            const dynamicConsent = localStorage.getItem('nuzzle_cookie_consent');
+            if (!dynamicConsent) {
+                // Introduce a soft tactical delay for smooth user entry flow
+                setTimeout(() => {
+                    document.getElementById('cookieBanner').classList.add('show');
+                }, 1200);
+            }
+        });
+
+        function handleCookieChoice(choiceState) {
+            // Commit selection choice securely to local browser storage
+            localStorage.setItem('nuzzle_cookie_consent', choiceState);
+            // Animate dialogue smoothly back off the visual workspace
+            document.getElementById('cookieBanner').classList.remove('show');
+            console.log("User tracking preference cataloged successfully: " + choiceState);
+        }
+    </script>
+
+</body>
+</html>

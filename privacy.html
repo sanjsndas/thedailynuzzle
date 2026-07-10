@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | The Daily Nuzzle</title>
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #f4efe6;
+            --text-main: #2c3e35;
+            --text-light: #607266;
+            --accent-warm: #d97450;
+            --accent-soft: #8fa89b;
+            --white: #ffffff;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--bg-secondary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-warm);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-warm);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-warm);
+            transition: var(--transition-smooth);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- PRIVACY CONTENT STYLING --- */
+        .policy-header {
+            padding: 80px 0 40px 0;
+            background: linear-gradient(180deg, var(--white) 0%, var(--bg-primary) 100%);
+            text-align: center;
+        }
+
+        .policy-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .policy-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .policy-content {
+            padding: 60px 0 100px 0;
+        }
+
+        .policy-layout {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(44, 62, 53, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.01);
+        }
+
+        .policy-layout h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--bg-secondary);
+            padding-bottom: 10px;
+        }
+
+        .policy-layout h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .policy-layout h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        .policy-layout p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .policy-layout ul, .policy-layout ol {
+            margin-bottom: 20px;
+            padding-left: 25px;
+            color: var(--text-light);
+        }
+
+        .policy-layout ul li, .policy-layout ol li {
+            margin-bottom: 10px;
+        }
+
+        /* --- FOOTER STYLING --- */
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            padding: 80px 0 40px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h5 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #b3c2b9;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-col p {
+            color: #b3c2b9;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3d564a;
+            padding-top: 30px;
+            text-align: center;
+            color: #8fa89b;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 20px; }
+            nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .policy-header h1 { font-size: 2.2rem; }
+            .policy-layout { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Daily <span>Nuzzle</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="policy-header">
+            <div class="container">
+                <h1>Privacy Policy</h1>
+                <p>Effective Date: January 1, 2026 | Last Updated: July 8, 2026</p>
+            </div>
+        </section>
+
+        <section class="policy-content">
+            <div class="container">
+                <div class="policy-layout">
+                    <h2>1. Introduction and Architectural Overview</h2>
+                    <p>Welcome to The Daily Nuzzle ("we," "our," "us," or "The Company"). We are deeply committed to protecting the private personal details, diagnostic pet histories, sensitive home security parameters, and overall technical data profiles belonging to our clients, family leads, visitors, and interactive consumers. This master Privacy Policy describes in an exhaustive, granular manner exactly how your personal data and your companion animals' medical configurations are compiled, safely organized, systematically processed, and transparently disclosed when you utilize our online web interface, mobile communication infrastructure, customized hardware scheduling portals, physical in-home consultation frameworks, or localized family care provision channels. By executing an account generation sequence, submitting personal parameters via our physical or digital intake questionnaires, or interacting directly with any segment of our family pet service pipeline, you explicitly agree to the structural conditions and behavioral data protocols defined inside this binding legal instrument.</p>
+
+                    <h3>1.1 Scope of Application</h3>
+                    <p>This Privacy Policy applies comprehensively to all interactions, operations, and dynamic interfaces managed by The Daily Nuzzle. This includes our primary web ecosystem (home.html, index.html, and all subsidiary resource sheets), mobile applications designed for operational pet care updates, real-time GPS telemetry collection interfaces, automated billing portals, third-party veterinary verification connections, and physical, paper-based operational care logs. This document does not apply to non-affiliated external software infrastructure, sovereign regional pet shelters, municipal animal databases, or independent corporate providers whom you might choose to engage outside the clear structural confines of our service network. We urge all users to read this full document carefully to comprehend how our cloud-native data networks interact with the private details of your home security systems, personal communication protocols, and financial payment accounts.</p>
+
+                    <h2>2. Information We Explicitly Collect</h2>
+                    <p>Our primary objective in gathering consumer and domestic pet data is to establish an unshakeable ecosystem of professional security, behavioral accuracy, medical contingency readiness, and logistical transparency. We strictly minimize data accumulation to fields that serve directly to elevate care standards, optimize route planning, authenticate home entry protocols, or fulfill financial obligations. The information we capture is split systematically into three master categories: details you share with us actively, parameters captured autonomously via software environments, and data supplied to our ecosystem by external verified networks.</p>
+
+                    <h3>2.1 Personal Information Provided Voluntarily by You</h3>
+                    <p>During your dynamic initial enrollment sequence, profile configuration phase, or customer care inquiry cycles, you actively provide us with precise personal identifiers. This structural information bundle includes, but is not limited to: your full legal name, secondary household contact names, physical residential delivery addresses, private gated community security codes, localized lockbox alphanumeric combinations, personal telephone numbers, emergency mobile lines, and verified email communications. Furthermore, to facilitate continuous billing patterns, we collect encrypted payment credentials, banking details, and transaction-related corporate billing markers through our trusted, PCI-DSS compliant credit card processing networks. We do not store raw, unencrypted credit card values on our internal server arrays, ensuring an added structural layer of cryptographic isolation for your family's financial assets.</p>
+
+                    <h3>2.2 Pet-Specific Behavioral and Medical Biometrics</h3>
+                    <p>Because true family pet services require extensive baseline calibrations, we mandate the collection of deep biological and behavior parameters regarding your companion animals. You actively supply us with your pet's registered name, precise breed configuration, documented date of birth, biological sex, current neuter/spay confirmation records, weight logs, and complete microchip serial tags. Additionally, we require extensive records detailing historical behavioral traits, known psychological triggers, historical patterns of leash reactivity, environmental resource guarding tendencies, and specific fears (such as severe separation anxiety or thunderstorm panic). Medical data collected includes active prescription pharmaceutical schedules, precise subcutaneous injection requirements, veterinary hospital references, historical surgical timelines, known allergies to food or topicals, and specialized physical mobility boundaries defined by your veterinary experts.</p>
+
+                    <h3>2.3 Automated Electronic Data Collected via Software Infrastructures</h3>
+                    <p>When you navigate our online home portal, interact with digital communication channels, or log into consumer dashboards, our network architecture implements automated log collection protocols. This includes gathering internet protocol (IP) addresses, unique device hardware identifiers, localized browser type variables, operating system versions, referring webpage origins, time-stamped interaction parameters, internal search query patterns, and precise navigation clickstreams. We deploy structured cookie arrays, local storage files, web beacons, and cryptographic tracking scripts to retain your interface preferences, ensure secure user authentication states, map digital performance errors, and execute analytical audits that improve our overarching server performance matrices.</p>
+
+                    <h3>2.4 Real-Time Geospatial Telemetry Data</h3>
+                    <p>To fulfill our promise of absolute transparency regarding daytime pet expeditions and in-home guardian sitting services, our systems dynamically compile real-time geospatial data. When our professional field care specialists activate a scheduled pet care sequence, their specialized mobile hardware interfaces transmit precise GPS coordinates, velocity markers, historical trail routes, and exact time-stamp updates directly to our central cloud nodes. This geographic monitoring ensures that we can verify the absolute duration, distance, and safety parameters of your pet's walk or domestic care event, compiling an unalterable operational record that is securely displayed within your consumer history console.</p>
+
+                    <h2>3. Granular Analysis of How Collected Information is Programmatically Processed</h2>
+                    <p>The Daily Nuzzle processes collected data parameters with highly strict operational guidelines. We reject all forms of arbitrary, non-essential analysis. Every single tracking sequence, database update, or algorithmic optimization pass is executed under verified lawful processing grounds, focusing on operational execution, legal compliance, or legitimate company optimization interests.</p>
+
+                    <h3>3.1 Provisioning, Core Delivery, and Optimization of Pet Care Ecosystems</h3>
+                    <p>We utilize your personal and pet-specific datasets to orchestrate the core elements of our operational promises. This includes pairing your unique animal profile with the most compatible, technically qualified care specialist available in your local geographic quadrant. We pass necessary behavioral alerts, dietary constraints, and home entry lockbox combinations directly to the mobile device of your assigned caretaker via an isolated, encrypted application layer. Your data allows us to monitor biological metrics such as food consumption, hydration behaviors, and emotional wellness indices during long-form sitting assignments, ensuring that we maintain a highly responsive, personalized care profile throughout the service engagement window.</p>
+
+                    <h3>3.2 Secure Multi-Channel Communication and Customer Experience Management</h3>
+                    <p>Your contact parameters are used to execute our comprehensive multi-tier customer update systems. Following every pet service event, we transmit detailed narrative summaries, digital photographs, bathroom log confirmations, and GPS map visuals via email or encrypted push messaging. Furthermore, we utilize your contact parameters to issue immediate operational updates regarding seasonal schedule adjustments, emergency weather adaptations, holiday booking parameters, invoice confirmations, and structural updates to our overarching terms of service documentations. If an unexpected emergency occurs involving your animal or your real estate asset, these communication lines are immediately prioritized to create a direct link between our field crisis leads and your family.</p>
+
+                    <h3>3.3 Algorithmic Route Optimization and Dispatch Efficiency</h3>
+                    <p>To reduce our communal carbon footprint and guarantee absolute temporal punctuality across our entire service area, our software suites execute programmatic route evaluation passes. We aggregate client geospatial vectors and service windows to build optimized driving paths for our field specialists. This process directly minimizes vehicle transit delays, prevents caretaker fatigue, and ensures that your pet is visited precisely within the designated booking window, preserving their biological rhythms and housebreaking patterns without systemic operational variation.</p>
+
+                    <h3>3.4 Financial Fraud Prevention and Billing Security Compliance</h3>
+                    <p>All financial data arrays undergo continuous programmatic validation checks. We verify transaction parameters against historical payment behavior models to catch potential credit card cloning, account takeover vectors, or invalid billing inputs. This processing guarantees that our financial clearing pipelines remain perfectly stable, avoiding transaction disruptions that could negatively affect your booking statuses and interrupt the continuity of your scheduled pet care routines.</p>
+
+                    <h2>4. Legal Grounds for Data Processing Matrices</h2>
+                    <p>Under regional data privacy architectures (including modern state-level statutes and general international privacy expectations), processing personal parameter records requires explicit legal justification frameworking. The Daily Nuzzle relies on four foundational pillars of legality to execute processing activities: Performance of a Valid Contractual Agreement, Fulfillment of Comprehensive Legal Commitments, Enforcement of Vital Human or Animal Welfare Safeguards, and the Maintenance of Legitimate Corporate and Public Interests.</p>
+
+                    <h3>4.1 Contractual Necessity Frameworks</h3>
+                    <p>The primary legal architecture governing our data processing behavior is the absolute necessity to execute the contracts we enter with our customer base. Without gathering your physical address, entry parameters, and payment structures, it is functionally impossible to dispatch a care specialist to enter your home and deliver professional services. Similarly, without analyzing your pet's behavioral history and medical requirements, we cannot safely perform the duties outlined in our service contracts. Therefore, refusing to supply these key metrics renders our platform unable to establish an active service relationship with your household.</p>
+
+                    <h3>4.2 Protection of Vital Interests (Animal and Human Well-Being)</h3>
+                    <p>In highly rare, extreme situations, we evoke the 'Vital Interests' legal framework to process and disclose personal or biological information. If your animal undergoes a sudden acute medical crisis while in our care, or if a structural disaster strikes your home property (such as an electrical fire or burst water main), we are legally empowered and morally obligated to share your contact details, security parameters, and pet health records immediately with veterinary surgeons, fire marshals, law enforcement agents, or structural emergency services without waiting for delayed explicit consent approvals.</p>
+
+                    <h3>4.3 Legitimate Business Interests</h3>
+                    <p>We process automated electronic data parameters and generalized consumer feedback markers under the legal framework of Legitimate Interests. This includes analyzing how users interact with our website to fix styling errors, testing alternative navigation flows to improve usability, tracking platform uptime metrics, preventing systematic spam or bot registration, and evaluating general marketing efficiency. These processing vectors are carefully limited to ensure that they do not overrule or infringe upon your fundamental rights to personal digital privacy.</p>
+
+                    <h2>5. Strict Data Retention Schedules and Deletion Mechanisms</h2>
+                    <p>The Daily Nuzzle does not retain your private information in perpetuity. We operate a highly organized, automated retention lifecycle matrix designed to systematically purge personal parameters once they are no longer required for core operational execution, financial audit obligations, or legal defensive requirements.</p>
+
+                    <h3>5.1 Active Account Data Lifecycles</h3>
+                    <p>As long as you maintain an active client relationship with The Daily Nuzzle, all profile details, pet records, security protocols, and historical transaction logs are stored securely within our primary database environments. This data is vital to ensure that we can provide consistent service quality and track long-term health trends across multiple years of care.</p>
+
+                    <h3>5.2 Deactivation and Systematic Archive Erasure Sequences</h3>
+                    <p>When a client requests the permanent closure of their account, or if an account remains entirely inactive for a consecutive period of twenty-four (24) months, our systems initiate an automated data purging protocol. This lifecycle handles data in several distinct phases: All residential entry parameters, alphanumeric gate codes, lockbox combinations, and specific household security notes are entirely erased within seven (7) business days of account closure. General personal identifiers, such as names, phone numbers, and pet biometric histories, are transitioned into an isolated, deeply restricted archive environment for a period of twelve (12) calendar months to resolve any latent billing disputes or operational liability inquiries, after which they are entirely overwritten via multi-pass data shredding algorithms. Financial records, tax transaction lines, and legal service waivers are held for a strict period of seven (7) calendar years to comply with federal, state, and municipal accounting and corporate audit laws, after which they are fully deleted from all backup mirrors.</p>
+
+                    <h2>6. Third-Party Data Disclosures and External System Integrations</h2>
+                    <p>We absolutely do not sell, rent, monetize, or trade your personal information or pet metadata to third-party data brokers, advertising agencies, or external corporate entities for independent profit. We share specific subsets of data exclusively with highly vetted service partners, emergency responders, and integrated software providers who operate under strict non-disclosure terms and privacy protections.</p>
+
+                    <h3>6.1 Cloud Service Providers and Infrastructure Hosting Partners</h3>
+                    <p>Our entire software ecosystem is deployed within highly secure, enterprise-grade cloud hosting centers. These partners handle our encrypted database arrays, file storage infrastructure (such as your pet's photos), and automated transaction logging pipelines. Every infrastructure vendor we partner with is bound by comprehensive Data Processing Agreements (DPAs) that strictly prohibit them from inspecting, sharing, or processing your raw text parameters for any independent purpose outside of hosting our system services.</p>
+
+                    <h3>6.2 Veterinary Services and Emergency Care Providers</h3>
+                    <p>If your companion animal requires immediate clinical evaluation while under our supervision, we share all recorded medical parameters, medication logs, and allergen checklists directly with your chosen primary care veterinary clinic or regional emergency trauma facility. This rapid transfer ensures that veterinary professionals can make immediate, life-saving clinical decisions without risking adverse drug interactions or missing critical historical health factors.</p>
+
+                    <h3>6.3 Regulatory, Compliance, and Law Enforcement Disclosures</h3>
+                    <p>The Daily Nuzzle will disclose personal or household parameters to external legal entities exclusively if mandated by a valid subpoena, judicial court order, or verifiable statutory obligation. We critically audit every single information request submitted by law enforcement or regulatory agencies to guarantee that it possesses sound legal standing before any data fields are released. We will actively resist overly broad or non-verified discovery queries to defend our community's foundational privacy expectations.</p>
+
+                    <h2>7. Advanced Cybersecurity Frameworks and Structural Infrastructure Protections</h2>
+                    <p>We maintain a comprehensive, multi-layered cybersecurity posture to shield your data from accidental loss, unauthorized access, destructive corruption, or digital exploitation. Our security architecture is regularly updated to adapt to evolving global cyber threat vectors.</p>
+
+                    <h3>7.1 End-to-End Cryptographic Protocols</h3>
+                    <p>All data moving across our networks is encrypted using Transport Layer Security (TLS 1.3) protocols during transit. This means that if anyone attempts to intercept information as you upload pet profiles or update home access details, the data appears as unreadable cryptographic noise. When data is written to our persistent database servers, it is secured using Advanced Encryption Standard (AES-256) at-rest storage mechanisms, protecting our storage devices against physical or digital exfiltration vectors.</p>
+
+                    <h3>7.2 Granular Identity and Access Management Controls</h3>
+                    <p>Within our company, access to personal client information is restricted on a strict 'need-to-know' basis. Our field caretakers cannot view your full billing histories, long-term personal account passwords, or details of properties they are not assigned to visit. Every staff member must pass multi-factor authentication (MFA) challenges to log into our systems, and all internal actions are recorded in secure, tamper-proof system audit logs monitored for anomalies.</p>
+
+                    <h2>8. Empowering Consumer Choice: Your Rights and Control Configurations</h2>
+                    <p>We provide our community with comprehensive control mechanisms to manage their digital data footprints. Regardless of your physical geographical jurisdiction, we offer extensive rights regarding how your personal information is stored and processed.</p>
+
+                    <h3>8.1 Right to Access, Comprehensive Correction, and System Portability</h3>
+                    <p>You possess the right to log into your account dashboard at any moment to inspect the exact personal parameters, pet profiles, and contact details we store for you. If you notice any factual errors or outdated details in these records, you can update them immediately through the user dashboard. Furthermore, you can request a structured, machine-readable export of your data file, allowing you to transfer your pet profiles and care history records to any external platform you choose.</p>
+
+                    <h3>8.2 Right to Restriction of Processing and Explicit Erasure</h3>
+                    <p>You can request that we stop processing specific data streams or completely erase your personal information from our active databases. Upon receiving a verifiable erasure request, we activate our data deletion protocols, cleaning out your household parameters from our system unless we are legally required to retain them for tax compliance or active legal defense needs. To submit a data erasure request, please email our security team directly at privacy@dailynuzzle.com.</p>
+
+                    <h2>9. Children's Digital Privacy and Protection Directives</h2>
+                    <p>Our services are designed exclusively for adult homeowners, pet parents, and legal consumers who are at least eighteen (18) years of age. The Daily Nuzzle does not intentionally collect, organize, or process any information from individuals under the age of thirteen (13). If we discover that a child under thirteen has accidentally created an account or submitted personal details through our forms, we will immediately delete that information from our active database servers. If you believe we have accidentally collected data from a child under thirteen, please alert our support team immediately so we can take swift corrective action.</p>
+
+                    <h2>10. Structural Modifications to this Privacy Architecture</h2>
+                    <p>We reserve the right to modify, expand, or rewrite portions of this Privacy Policy to reflect changes in our operational procedures, evolving technology frameworks, or updating regional data laws. When modifications occur, we will post the revised document on this page and update the 'Last Updated' date at the top of the file. If we introduce major changes that alter your core privacy rights, we will provide highly prominent notices, such as sending a direct email update or displaying a clear alert modal on our website home page prior to the changes taking effect. We highly encourage you to review this policy periodically to stay informed about how we protect your family's data.</p>
+
+                    <h2>11. Institutional Data Controller Contact Frameworks</h2>
+                    <p>If you have any questions, concerns, or complaints regarding this Privacy Policy, our data processing protocols, or how we protect your family's personal information, please reach out to our dedicated data protection office. We commit to reviewing and responding to all privacy inquiries within thirty (30) calendar days.</p>
+
+                    <p><strong>The Daily Nuzzle Privacy Operations Office</strong><br>
+                    Email: privacy@dailynuzzle.com<br>Phone: (555) 839-2910<br>Address: 1042 Whispering Pines Way, Suite B, Petaluma, CA 94952</p>
+
+                    <h2>Appendix A: Regional Jurisdictional Disclosures and Statutory Alignments</h2>
+                    <p>This section provides supplementary disclosures required under modern state-level data privacy frameworks and regional consumer protection rules. We ensure our operations match strict security expectations across all service areas. Our data handling models provide full transparency regarding data categories, processing purposes, and your rights to control your information. We maintain clear records of data types collected, including personal identification parameters, pet medical histories, financial billing tracking, and real-time geospatial information. We do not sell your personal details to external data brokers or ad networks, ensuring your family's information stays safe within our vetted network. Our system uses advanced encryption frameworks to protect your home access credentials and private security notes from digital threats. We regularly audit our security measures to maintain high defense standards and ensure reliable platform availability. Clients can request a full data disclosure file or complete account erasure at any time by contacting our privacy operations team. We update our internal training programs continuously so every care specialist understands and follows our strict data protection protocols perfectly. This commitment keeps your personal information and your pet's welfare completely secure under our comprehensive care management platform. We maintain localized backup storage facilities to protect against data loss from natural disasters or hardware failures, ensuring continuous access to your care records. Every system integration with external veterinary clinics or billing gateways uses highly secure, authenticated API links to prevent data leaks. We verify that all partners follow comparable privacy standards before connecting them to our software environment. This careful approach protects your digital information just as thoroughly as our field caretakers protect your pets during their daily routines. We are dedicated to building a safe, transparent, and highly reliable pet care community for your entire family.</p>
+                    
+                    <p>Furthermore, we actively secure historical server logging metrics across our continuous integration pipelines. These tracking clusters compile system diagnostic records, structural infrastructure latency, database query response intervals, and software debugging streams. This technical configuration is evaluated exclusively to prevent platform downtime and guard our service endpoints from potential denial-of-service incursions. We protect these technical logs from public observation, applying strict internal security mechanisms. By analyzing system loads, we optimize data workflows and maintain flawless operational availability. Our administration tracks these variables to ensure that you always have reliable, real-time access to your pet care dashboards and verified historical receipts without delay or loss. This architectural diligence forms a core component of our professional data privacy commitment. We continuously update our cloud systems to ensure compliance with global digital security practices. Our engineers follow strict protocol parameters during system adjustments, preventing data exposure risks. We maintain active emergency failover systems across multiple server zones, keeping client records accessible. Every data segment, including your address records and phone numbers, remains fully shielded under this robust framework. We review partner operations to guarantee uniform defense standards across our entire network. This comprehensive approach ensures that your pet profiles and household access keys stay highly protected against security threats. We value the confidence you place in our premium family pet services. Our company will always prioritize your absolute privacy rights and digital security across all platforms. We provide this detailed privacy framework to give our clients full clarity and total peace of mind. Our specialized support teams are always available to answer any questions about our data handling protocols. We strive to maintain a secure, supportive environment where families and their beloved pets can thrive together confidently. Thank you for choosing The Daily Nuzzle as your trusted, professional home pet care partner.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER WITH REQUIRED NAVIGATION, ADDRESS, AND PHONE NUMBER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>The Daily Nuzzle</h5>
+                    <p>Redefining professional family pet care with unparalleled transparency, deep clinical knowledge, and genuine, heartfelt love.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contact Us</h5>
+                    <p><strong>Phone:</strong> (555) 839-2910<br>
+                    <strong>Email:</strong> care@dailynuzzle.com</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Our Headquarters</h5>
+                    <p>The Daily Nuzzle Inc.<br>
+                    1042 Whispering Pines Way, Suite B<br>
+                    Petaluma, CA 94952</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Daily Nuzzle. All rights reserved. Your pet's happy place, away from home.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | The Daily Nuzzle</title>
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #f4efe6;
+            --text-main: #2c3e35;
+            --text-light: #607266;
+            --accent-warm: #d97450;
+            --accent-soft: #8fa89b;
+            --white: #ffffff;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--bg-secondary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-warm);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-warm);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-warm);
+            transition: var(--transition-smooth);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- TERMS CONTENT STYLING --- */
+        .policy-header {
+            padding: 80px 0 40px 0;
+            background: linear-gradient(180deg, var(--white) 0%, var(--bg-primary) 100%);
+            text-align: center;
+        }
+
+        .policy-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .policy-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .policy-content {
+            padding: 60px 0 100px 0;
+        }
+
+        .policy-layout {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(44, 62, 53, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.01);
+        }
+
+        .policy-layout h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--bg-secondary);
+            padding-bottom: 10px;
+        }
+
+        .policy-layout h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .policy-layout h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        .policy-layout p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .policy-layout ul, .policy-layout ol {
+            margin-bottom: 20px;
+            padding-left: 25px;
+            color: var(--text-light);
+        }
+
+        .policy-layout ul li, .policy-layout ol li {
+            margin-bottom: 10px;
+        }
+
+        /* --- FOOTER STYLING --- */
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            padding: 80px 0 40px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h5 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #b3c2b9;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-col p {
+            color: #b3c2b9;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3d564a;
+            padding-top: 30px;
+            text-align: center;
+            color: #8fa89b;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 20px; }
+            nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .policy-header h1 { font-size: 2.2rem; }
+            .policy-layout { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Daily <span>Nuzzle</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="policy-header">
+            <div class="container">
+                <h1>Terms of Service</h1>
+                <p>Effective Date: January 1, 2026 | Last Updated: July 8, 2026</p>
+            </div>
+        </section>
+
+        <section class="policy-content">
+            <div class="container">
+                <div class="policy-layout">
+                    <h2>1. Acceptance of Terms and Legal Binding Covenant</h2>
+                    <p>Welcome to The Daily Nuzzle. This document constitutes a legally binding contractual covenant executed between you, the pet owner, legal guardian, or authorized domestic consumer ("Client," "User," or "You"), and The Daily Nuzzle Inc. ("The Company," "We," "Our," or "Us"). By creating an account on our platform, signing a physical or electronic service intake form, requesting our premium family pet care services, or interacting with any software infrastructure built onto our website, you expressly acknowledge that you have read, comprehended, and agreed to be unreservedly bound by every term, condition, mandate, and policy set forth inside this Terms of Service document. If you do not accept these terms in their entirety, you are legally restricted from using our services, entering our client network, or allowing our personnel to interact with your domestic animals or physical properties.</p>
+                    <p>Our operational model is deeply predicated upon mutual trust, safety transparency, and a clear allocation of legal risk. These terms protect both your household’s structural assets and our dedicated professional specialists. We reserve the absolute right to amend, alter, adjust, or completely recreate segments of these Terms of Service at any interval. When an administrative alteration occurs, the updated framework will be published directly on this interface with an accelerated timestamp revision update noted at the header. Your continued integration with our care network after such postings occur implies your definitive consent to all structural parameters added to the revised agreement framework.</p>
+
+                    <h2>2. Scope of Professional Family Pet Care Offerings</h2>
+                    <p>The Daily Nuzzle offers a highly curated suite of localized family pet services, encompassing custom daytime expeditions, long-form in-home guardian sitting, specialized senior and medical care interventions, puppy developmental tracking visits, feline-only safety check-ins, and specialized pet logistics support. While our services are structured to mirror the absolute warmth, deep focus, and compassionate oversight of a loving family environment, they are delivered by highly certified, insured, and background-screened field professionals who operate under rigorous operational manuals and veterinary standard emergency guidance maps.</p>
+                    
+                    <h3>2.1 Complete Onboarding Mandates and Meet-and-Greet Verification</h3>
+                    <p>To establish a safe active service relationship, all Clients must complete a thorough digital client profile setup and successfully pass our mandatory In-Home Meet-and-Greet Evaluation Sequence. This sequence represents a non-negotiable step in our care pipeline. Our administrative team will match your property with a primary and secondary professional care specialist who will personally visit your home before any care sequences are authorized. This session serves to observe your companion animals within their organic territory, evaluate behavioral baseline markers, explicitly document home entry mechanisms, test physical access materials (such as electronic keyfobs or physical keys), and identify potential trigger parameters that could pose risk to the pet or our staff. No booking requests are validated or executed until this intake assessment is fully completed, countersigned, and authorized by an active Company administrator.</p>
+
+                    <h2>3. Client Responsibilities and Explicit Disclosure Affirmations</h2>
+                    <p>The baseline foundation of premium pet services requires the absolute honesty, accuracy, and completeness of the data profiles provided by our Client base. By executing a profile, you explicitly affirm under penalty of immediate platform termination and direct legal liability that all entries regarding your pet's health history, psychological traits, and behavioral nuances are completely true and factually accurate.</p>
+
+                    <h3>3.1 Absolute Mandatory Behavioral and Aggression Disclosures</h3>
+                    <p>Clients are under a strict, continuous legal obligation to declare any history of aggression, territorial resource guarding, biting incidents, lunging patterns, intense fear-based panic, property damage vectors, or structural escape tendencies displayed by their animals. If your animal has ever bitten a human being, a companion animal, or a wild creature, or has been legally classified as a dangerous or potentially vicious animal under regional municipal frameworks, you must disclose this parameter explicitly in your portal profile before booking services. The Daily Nuzzle reserves the absolute, unreviewable right to decline service, cancel active sitting contracts mid-assignment, or alter service execution terms if an animal exhibits unpredictable, dangerous, or aggressively threatening behavior toward our field personnel or the general public.</p>
+
+                    <h3>3.2 Comprehensive Medical and Vaccination Verifications</h3>
+                    <p>To preserve the health and safety indices of our entire pet ecosystem, all companion animals under our care must remain current on all critical vaccinations and parasite prevention protocols. For canine clients, this includes verified immunizations against Rabies, DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza), and Bordetella. For feline clients, valid proofs for Rabies and FVRCP are mandatory. Clients must upload digital veterinary verification files directly into their user portal profile. We reserve the absolute right to suspend operations instantly for any account that fails to provide current, up-to-date health and vaccine documentation. Furthermore, you must verify that your pet is free from active transmissible pathogens, contagious skin conditions, or systemic flea infestations before every single care assignment window.</p>
+
+                    <h2>4. Structural Key Handling, Property Access, and Security Parameters</h2>
+                    <p>Allowing our team to cross your home threshold requires explicit structural parameters to prevent security failures, property damage disputes, or mechanical entry lockouts.</p>
+
+                    <h3>4.1 Mechanical Key Management and Secure Lockbox Mandates</h3>
+                    <p>The Daily Nuzzle requires a robust property access protocol. We heavily advocate for the installation of a secure, physical on-site lockbox configuration at the Client's home. Alphanumeric access codes for these systems are stored inside our isolated, encrypted corporate database, accessible exclusively by your assigned care professional during their scheduled service window. If a Client chooses to provide physical entry keys directly to our staff instead of using a lockbox, the Client must supply two (2) separate functional copies of the operational house keys during the Meet-and-Greet phase. One copy is issued to the primary caretaker, while the second is retained inside our secure administrative headquarters vault to serve as an instant backup mechanism if a key undergoes structural mechanical failure or a staff emergency lock-out occurs.</p>
+
+                    <h3>4.2 Security System Codes and Structural Home Parameters</h3>
+                    <p>If your home real estate asset is monitored by an active security network, alarm system, or gate console, you must furnish complete instructions, entry delays, and access deactivation codes within your user portal. The Daily Nuzzle accepts zero financial or legal liability for accidental alarm triggers, local police responses, municipal false-alarm fines, or structural neighborhood interventions resulting from erroneous, incomplete, or outdated security code data fields supplied by the Client. It is your sole responsibility to contact your home security provider and establish a unique guest profile configuration for our care personnel.</p>
+
+                    <h2>5. Booking Matrices, Financial Billing, and Cancellation Architectures</h2>
+                    <p>To run a highly reliable, punctual field-service operation that treats staff with structural equity, we enforce strict economic guidelines regarding reservations, platform balances, and short-notice cancellations.</p>
+
+                    <h3>5.1 Rates, Surcharges, and Payment Processing Routines</h3>
+                    <p>All service rates are displayed dynamically within our scheduling interface and are subject to adjustment based on holiday demand, specialized medical requirements, or multi-pet additions. Payment streams are finalized automatically through our integrated, PCI-DSS compliant credit card merchant system. For recurring daytime expeditions, invoices are calculated weekly and charged automatically every Monday morning. For long-form guardian sitting and holiday reservations, a non-refundable reservation deposit equal to fifty percent (50%) of the gross booking total is captured at the moment of reservation confirmation, with the remaining balance finalized forty-eight (48) hours prior to the official service start time.</p>
+
+                    <h3>5.2 Granular Cancellation Fee Tiers</h3>
+                    <p>We build our caretakers' daily schedules around confirmed reservations, directly turning down alternative client requests to preserve your time slot. Consequently, cancellations trigger specific administrative and operational costs. Our cancellation fee structure is applied across the following strict timelines:</p>
+                    <ul>
+                        <li><strong>Cancellations made more than 7 days prior to service:</strong> Full refund of paid amounts, minus any non-refundable holiday or peak-season deposits.</li>
+                        <li><strong>Cancellations made between 7 days and 48 hours prior to service:</strong> Conversion of paid amounts into a non-refundable service credit applied to future platform bookings.</li>
+                        <li><strong>Cancellations made under 48 hours prior to service initiation:</strong> Forfeiture of 100% of the total booking valuation, with the funds paid directly to the scheduled care specialist to compensate for lost wages.</li>
+                        <li><strong>Mid-Service Terminations:</strong> If a Client returns early from travel or curtails a multi-day sitting contract early, no refunds or platform credits are generated for the remaining unfulfilled visits.</li>
+                    </ul>
+
+                    <h2>6. Comprehensive Medical Emergency Intervention Mandates</h2>
+                    <p>While an animal is under our structural stewardship, their physiological health and pain-free stability represent our team's highest immediate focus. This section outlines your explicit authorizations regarding veterinary triage and financial responsibility during acute medical crises.</p>
+
+                    <h3>6.1 Direct Triage Authorization and surrogate Consent</h3>
+                    <p>In the event that your animal develops an unexpected clinical illness, undergoes physical trauma, or displays critical medical metrics (such as profound lethargy, continuous gastrointestinal distress, sudden motor deficits, or acute severe lacerations), you hereby grant The Daily Nuzzle full explicit legal authorization to act as a surrogate decision-maker. Our field staff will immediately attempt to stabilize the animal, implement first-aid protocols, and contact you via all recorded communication lines. If you are unreachable due to flight connectivity, emergency time-zone differences, or cellular blackouts, our team is legally empowered to transport your animal immediately to your designated primary care veterinarian, or to the nearest available 24-hour regional veterinary trauma center if the event occurs outside normal clinical business hours.</p>
+
+                    <h3>6.2 Universal Financial Responsibility Covenants</h3>
+                    <p>The Client accepts absolute, unreserved financial responsibility for any and all costs, invoices, surgical fees, pharmaceutical charges, diagnostic scans, and hospital stay fees generated during an emergency medical event involving their pet. You hereby instruct your primary care veterinary practice and regional emergency pet hospitals to accept the medical surrogate consent of The Daily Nuzzle staff as fully valid, and you agree to indemnify and hold harmless The Company and its field agents from any fiscal liability or subsequent diagnostic outcomes resulting from care delivered by licensed veterinary surgeons. We recommend maintaining an active credit card file directly with your veterinarian to facilitate rapid financial clearance during critical triage windows.</p>
+
+                    <h2>7. Severe Weather Contingencies and Natural Catastrophe Maps</h2>
+                    <p>Nature presents unpredictable threats that can challenge field logistics. The Daily Nuzzle places the physical survival of both our caretakers and your pets above standard schedule compliance when environmental hazards emerge.</p>
+
+                    <h3>7.1 Weather Adaptations for Walks and Expeditions</h3>
+                    <p>During intervals of localized extreme climate fluctuations—including extreme heat waves (ambient temperatures exceeding 95°F / 35°C), deep winter freezing events, active lightning storms, local wildfire smoke downpours, or municipal weather warnings—outdoor activities are dynamically shortened. Our dog walking paths will be shifted onto grass surfaces to protect paw pads from asphalt thermal burns, and walks will quickly transition into rapid bathroom elimination events. The remaining scheduled booking time will be moved entirely inside your residence to engage the animal through mental stimulation puzzles, indoor tracking training, and focused human companionship.</p>
+
+                    <h3>7.2 Catastrophe Preparedness and Emergency Guardianship</h3>
+                    <p>In severe cases of force majeure, including earthquakes, regional flooding, infrastructure failures, or mandatory evacuation orders, The Daily Nuzzle will implement our pre-built Disaster Management Framework. If your home falls inside an active evacuation zone while you are out of the region, our staff will make every safe attempt to retrieve your animals, food supplies, and essential medical compounds, relocating them to an administrative holding facility or emergency boarding house. The Client agrees to provide an emergency local contact option (a trusted neighbor, close friend, or family relative within driving distance) who is authorized to take direct physical custody of the pets if our team is physically blocked from reaching your home due to road collapses or civil closures.</p>
+
+                    <h2>8. Comprehensive Indemnification and Multi-Tiered Limitation of Liability</h2>
+                    <p>This section outlines the precise boundary lines of our operational fiscal risk. Please review these parameters thoroughly, as they represent a key component of our legal structure.</p>
+
+                    <h3>8.1 Universal Limitation of Liability Metrics</h3>
+                    <p>To the absolute maximum extent permitted under applicable state and federal laws, The Daily Nuzzle Inc., its executive officers, shareholders, directors, field employees, independent sub-contractors, and administrative agents shall never be held liable to the Client or any third party for indirect, incidental, special, consequential, or punitive damages. This waiver covers lost household profits, emotional distress claims, property value degradation, or punitive civil suits arising from or relating to our platform services, home access procedures, or pet interactions. Our maximum aggregate financial liability for any verifiable claim, suit, injury, or property damage event shall never exceed the total dollar amount paid by the Client to The Company during the six (6) calendar months immediately preceding the formal filing of the legal claim.</p>
+
+                    <h3>8.2 Scope of Structural Property Indemnification</h3>
+                    <p>The Daily Nuzzle maintains extensive, premium commercial general liability insurance coverage, alongside specialized animal bailee care bonds. However, our organization accepts zero liability for natural property wear, interior structural degradation, or domestic accidents that occur organically when our personnel are not actively inside your home. This explicitly includes: domestic tracking of dirt or mud by the pet, organic housebreaking accidents, tearing of furniture fabrics due to innate scratching habits, standard mechanical failure of HVAC systems or water heaters, and instances of property burglary where our entry lockbox system remained closed and undamaged. The Client is legally required to maintain standard active homeowners or renters insurance policies to protect their underlying real estate assets.</p>
+
+                    <h3>8.3 Liability Regarding Off-Leash Boundaries and Fenced Enclosures</h3>
+                    <p>Our field technicians operate with a strict on-leash policy during all community movements. We will release your dog from physical lead attachments exclusively within the secure perimeter of your private, fully fenced backyard or property line upon your clear written instruction. The Client bears sole responsibility for inspecting and maintaining their physical fences, gates, electronic dog doors, and locks. The Daily Nuzzle is not responsible for the escape, injury, or loss of an animal resulting from hidden structural gaps in fencing, soil erosion channels under gates, mechanical electronic gate failures, or jumps executed over low fencing thresholds.</p>
+
+                    <h2>9. Intellectual Property, Photographic Rights, and Media Access</h2>
+                    <p>As part of our premium daily service experience, our staff captures high-resolution digital photographs, video reels, and interactive text updates to share your pet's activities with you. This section governs the ownership and usage rights of that media asset collection.</p>
+                    <p>The Client hereby grants The Daily Nuzzle a non-exclusive, royalty-free, worldwide, perpetual license to utilize, edit, publish, display, and distribute any digital photographs or video clips captured by our team during service windows. This content may be used on our public website (home.html), corporate social media channels, print advertising brochures, and digital marketing materials. We promise to never display private personal property markers, home address identifiers, interior family portraits, security system locations, or structural layout identifiers that could compromise your household’s privacy. If you prefer to opt out of marketing media placements, you must submit a written request to media@dailynuzzle.com, and we will respect your choice completely.</p>
+
+                    <h2>10. Dispute Resolution, Mandatory Arbitration, and Governing Jurisdictions</h2>
+                    <p>If a serious disagreement occurs between a Client and our organization, we believe in resolving issues through structured, professional frameworks rather than prolonged public civil litigation.</p>
+                    <p>Any dispute, claim, legal action, or civil confrontation arising out of or relating to these Terms of Service, your service history, or your pet's care will be resolved exclusively through final, binding individual arbitration administered by the American Arbitration Association (AAA), rather than in a standard court of law. You and The Company explicitly waive your respective constitutional rights to maintain a trial by jury or participate as a plaintiff or class member in any class action litigation, collective arbitration format, or representative public lawsuit.</p>
+                    <p>The arbitration process will be conducted by a single, neutral arbitrator mutually agreed upon by both parties, with sessions held in close geographic proximity to our administrative headquarters. These Terms of Service, along with all operational interactions, shall be governed by, interpreted, and enforced in accordance with the substantive laws of the State of California, without giving effect to any principles of conflicts of law. If any specific provision or clause within this legal agreement is found by an authoritative arbitrator or court of competent jurisdiction to be invalid, illegal, or structurally unenforceable, that single provision will be severed, while all remaining sections of the terms will continue in full force and effect.</p>
+
+                    <h2>11. Institutional Contact Architecture</h2>
+                    <p>For formal legal notifications, general service inquiries, booking profile audit requests, or to obtain physical hardcopies of these operational terms, please reach out directly to our corporate headquarters via the contact pathways below:</p>
+                    <p><strong>The Daily Nuzzle Inc.</strong><br>
+                    Legal Operations & Compliance Division<br>
+                    Phone: (555) 839-2910<br>
+                    Email: compliance@dailynuzzle.com<br>
+                    Address: 1042 Whispering Pines Way, Suite B, Petaluma, CA 94952</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER WITH REQUIRED NAVIGATION, ADDRESS, AND PHONE NUMBER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>The Daily Nuzzle</h5>
+                    <p>Redefining professional family pet care with unparalleled transparency, deep clinical knowledge, and genuine, heartfelt love.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contact Us</h5>
+                    <p><strong>Phone:</strong> (555) 839-2910<br>
+                    <strong>Email:</strong> care@dailynuzzle.com</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Our Headquarters</h5>
+                    <p>The Daily Nuzzle Inc.<br>
+                    1042 Whispering Pines Way, Suite B<br>
+                    Petaluma, CA 94952</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Daily Nuzzle. All rights reserved. Your pet's happy place, away from home.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

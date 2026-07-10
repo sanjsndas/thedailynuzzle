@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Nuzzle | Premium Family Pet Services</title>
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #f4efe6;
+            --text-main: #2c3e35;
+            --text-light: #607266;
+            --accent-warm: #d97450;
+            --accent-soft: #8fa89b;
+            --white: #ffffff;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @keyframes floatEffect {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--bg-secondary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-warm);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-warm);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-warm);
+            transition: var(--transition-smooth);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- TEXT-BASED HERO SECTION --- */
+        .hero-text-section {
+            padding: 100px 0 80px 0;
+            text-align: center;
+            background: linear-gradient(180deg, var(--white) 0%, var(--bg-primary) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-text-section h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            color: var(--text-main);
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            font-weight: 800;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-text-section h1 em {
+            font-style: normal;
+            color: var(--accent-warm);
+        }
+
+        .hero-lead {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* --- CALL TO ACTION BUTTONS --- */
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-warm);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #c25f3c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(217, 116, 80, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-main);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* --- VISUAL INTERLUDE (IMAGE GRID) --- */
+        .image-showcase {
+            padding: 40px 0 80px 0;
+        }
+
+        .grid-5-images {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .grid-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Dynamic sizing for asymmetric interesting grid look */
+        .img-1 { grid-column: span 4; height: 350px; animation: floatEffect 6s ease-in-out infinite; }
+        .img-2 { grid-column: span 3; height: 350px; animation: floatEffect 6s ease-in-out infinite 1s; }
+        .img-3 { grid-column: span 5; height: 350px; animation: floatEffect 6s ease-in-out infinite 2s; }
+        .img-4 { grid-column: span 6; height: 400px; }
+        .img-5 { grid-column: span 6; height: 400px; }
+
+        /* --- CONTENT LONG-FORM STYLING --- */
+        .content-section {
+            padding: 80px 0;
+        }
+
+        .bg-alt {
+            background-color: var(--bg-secondary);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .text-block {
+            max-width: 850px;
+            margin: 0 auto 40px auto;
+        }
+
+        .text-block h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .text-block p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        /* --- FEATURE/SERVICE CARDS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(44, 62, 53, 0.08);
+            border-color: var(--accent-soft);
+        }
+
+        .service-card h4 {
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        /* --- FOOTER STYLING --- */
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            padding: 80px 0 40px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h5 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #b3c2b9;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-col p {
+            color: #b3c2b9;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3d564a;
+            padding-top: 30px;
+            text-align: center;
+            color: #8fa89b;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 992px) {
+            .hero-text-section h1 { font-size: 2.8rem; }
+            .grid-5-images { gap: 10px; }
+            .img-1, .img-2, .img-3, .img-4, .img-5 { grid-column: span 6; height: 280px; animation: none; }
+            .img-5 { grid-column: span 12; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 20px; }
+            nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero-text-section h1 { font-size: 2.2rem; }
+            .img-1, .img-2, .img-3, .img-4, .img-5 { grid-column: span 12; height: 250px; }
+            .service-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Daily <span>Nuzzle</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-text-section">
+            <div class="container">
+                <span class="hero-badge">Welcome to Premium Family Pet Care</span>
+                <h1>Because Your Pets Deserve <em>Nothing Less Than Family</em> Treatment</h1>
+                <p class="hero-lead">Delivering specialized, heart-centered, and professionally certified pet care services across your local community. We build lifetime bonds with your furry family members.</p>
+                <div class="cta-group">
+                    <a href="#services" class="btn btn-primary">Explore Services</a>
+                    <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="image-showcase">
+            <div class="container">
+                <div class="grid-5-images">
+                    <div class="grid-item img-1">
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=600" alt="Happy golden retriever outdoors">
+                    </div>
+                    <div class="grid-item img-2">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=600" alt="Fluffy domestic cat looking closely">
+                    </div>
+                    <div class="grid-item img-3">
+                        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&q=80&w=700" alt="Dog walking down a sunny forest trail">
+                    </div>
+                    <div class="grid-item img-4">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=800" alt="Caregiver comforting a senior cat">
+                    </div>
+                    <div class="grid-item img-5">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=800" alt="Two small dogs playing on a green lawn">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Wholesome Philosophy</h2>
+                    <p>Where genuine emotional connections meet strict professional safety frameworks.</p>
+                </div>
+                
+                <div class="text-block">
+                    <h3>The Genesis of The Daily Nuzzle</h3>
+                    <p>Founded on the simple realization that traditional pet care models often lack the warmth and nuanced personalization that domestic animals truly need, The Daily Nuzzle emerged as a beacon of high-touch, customized family pet services. For over a decade, we have rejected the concept of assembly-line kennel configurations, transactional dog walking arrangements, and detached home check-ins. Instead, we have cultivated a methodology that treats every client as an honorary member of our own household, recognizing that animals possess complex emotional intelligence, unique personality traits, and specific historical boundaries that dictate their sense of safety and happiness.</p>
+                    <p>Our origin story began with a single dog who suffered from extreme separation anxiety and a sensitive rescue feline who retreated into isolation when faced with typical care practices. We recognized that standard commercial boarding caused structural stress, and that a localized, premium, family-style approach was desperately needed. Today, that singular vision has bloomed into a comprehensive framework of modern behavioral synchronization, health tracking, and enriched environmental stimulation designed explicitly to protect the continuity of your pet's emotional and physical well-being when you cannot be there yourself.</p>
+                </div>
+
+                <div class="text-block">
+                    <h3>A Holistic Structural View of Contemporary Pet Well-Being</h3>
+                    <p>To truly serve a modern pet is to understand that they exist in an intricate ecosystem composed of diet, cardiovascular exercise, psychological play, and structured downtime. Our modern lifestyles demand that we step away for careers, travel, and personal responsibilities, creating an inevitable discrepancy in our pets' daily rhythms. The Daily Nuzzle serves as your seamless surrogate, bridging the behavioral gaps that develop when household schedules shift. We don't simply watch over animals; we observe, evaluate, and uplift their daily experience using positive reinforcement mechanisms, interactive puzzle engagement, and individualized attention mapping.</p>
+                    <p>We work tightly alongside veterinary professionals, certified pet nutritionists, and animal behavior experts to guarantee that our team operates on cutting-edge research regarding species-specific welfare. Whether managing the intricate dietary specifications of a diabetic senior cat or monitoring the intensive cardiovascular output requirement of an adolescent working dog, our protocols are robust, meticulous, and delivered with an overarching sense of joyful empathy. We track metrics ranging from water consumption and gastrointestinal regularity to subtle changes in physical mobility or playful responsiveness, and present this data through seamless, stress-reducing updates directly to you.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section bg-alt" id="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Bespoke Service Portfolio</h2>
+                    <p>Comprehensive care ecosystems tailored to the distinct chapters of your pet's life journey.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h4>Tailored Daytime Expeditions</h4>
+                        <p>More than a standard walk, our expeditions are custom-tailored neighborhood journeys. We alternate routes to provide sensory, sniff-oriented enrichment while executing specific behavioral commands, managing leash reactivity with absolute gentle patience, and building muscular endurance safely.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Luxury In-Home Guardian Sitting</h4>
+                        <p>Allow your pets to retain the profound comfort of their native territory. Our dedicated, background-verified guardians relocate directly into your home, preserving identical feeding times, sleep schedules, and playtime habits while ensuring the absolute security of your real estate asset.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Specialized Elite Senior & Medical Care</h4>
+                        <p>Navigating chronic ailments, cognitive dysfunction, or post-operative recoveries demands expert intervention. Our staff is comprehensively trained in subcutaneous fluid regulation, multi-tier oral medication management, delicate non-invasive physical therapy assistance, and peaceful palliative care support.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Puppy Foundations & Social Immersion</h4>
+                        <p>The early developmental months of a puppy's life are immensely crucial. We design curated visits that establish sound crate-training patterns, implement housebreaking consistency, and facilitate positive, low-stress exposure to new environmental textures, auditory cues, and safe social scenarios.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Feline Sanctuary & Enrichment Check-ins</h4>
+                        <p>Cats require sophisticated, deeply respectful interaction. Our highly focused feline-only visits prioritize cleaning litter configurations to impeccable standards, engaging tracking instincts with interactive feather wands, checking hidden resting spots, and accommodating specific introverted preferences.</p>
+                    </div>
+                    <div class="service-card">
+                        <h4>Pet Chauffeur & Logistics Support</h4>
+                        <p>Eliminate the stress of coordinating vet appointments, grooming sessions, or therapeutic hydrotherapy. Our specialized, safely secured transport vehicles guarantee that your pet travels in climate-controlled luxury, accompanied by a vigilant handler handling every handoff seamlessly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="text-block">
+                    <h3>Uncompromising Standards: Our Multi-Tiered Safety Matrix</h3>
+                    <p>In the modern landscape of home-based pet services, true luxury is redefined as absolute peace of mind. At The Daily Nuzzle, safety isn't an generalized corporate abstract—it is an intensely structured, documented daily practice that anchors every physical movement our team executes. Before a single professional sets foot over your threshold, they undergo a rigorous selection funnel that filters out all but the most dedicated candidates. This vetting process includes comprehensive national background screenings, rigorous multi-stage behavioral situational interviews, practical hands-on field evaluations with certified trainers, and mandatory ongoing certifications in Pet First Aid and CPR via the American Red Cross standard.</p>
+                    <p>Our commitment to security extends deeply into operational logistics. When managing leash-bound animals outside the home, we employ double-attachment safety setups that eliminate risk of accidental collar slips. We explicitly ban off-leash park exposures unless conducted within verified private boundaries, completely eliminating the unpredictability factor associated with unknown roaming dogs. Furthermore, our internal communication application utilizes real-time GPS tracking, verifiable timestamp signatures, and photographic validation files for every completed task, allowing you to trace the exact route and duration of your pet's outdoor activities as they happen.</p>
+                </div>
+
+                <div class="text-block">
+                    <h3>Advanced Nutritional Compliance and Medical Emergency Preparedness</h3>
+                    <p>We recognize that metabolic stability is the cornerstone of animal vitality. Our staff members are trained to cross-reference every meal portion using digital scales where required, ensuring precise caloric accuracy to avoid digestive upset or dangerous glycemic spikes in sensitive medical patients. We recognize that no two home environments organize dietary access identically; thus, we document explicit separation instructions for multi-pet homes, completely neutralizing food aggression issues or the accidental consumption of specialized prescription kibbles by unauthorized housemates.</p>
+                    <p>In the highly improbable event of an unexpected acute medical development or sudden environmental crisis, The Daily Nuzzle relies on a definitive, pre-authorized veterinary intervention roadmap. During your initial consultation profile setup, we establish clear direct linkages to your primary care veterinarian, alongside pre-registered accounts at premier 24-hour regional trauma centers. Our emergency vehicles carry specialized, custom-stocked veterinary field kits equipped for immediate wound stabilizing, thermal regulation, and toxic ingestions management. Your pet's designated caretaker acts instantly with calculated precision, serving as an authoritative, calm advocate for the animal while preserving a continuous line of contact with your family.</p>
+                </div>
+
+                <div class="text-block">
+                    <h3>Community Building and Environmental Stewardship</h3>
+                    <p>Our operational worldview extends beyond individual front doors into the shared community ecologies that sustain us all. The Daily Nuzzle operates with a strict, eco-conscious philosophy. We utilize exclusively biodegradable, compostable materials for waste management, protecting local park soils and reducing municipal landfill plastic accumulation. We actively support local rescue shelters, dedicating a percentage of our quarterly operational margins to funding medical rehabilitation grants for animals waiting for permanent family adoptions.</p>
+                    <p>By establishing long-term partnerships with sustainable pet supply manufacturers, local independent pet wellness boutiques, and eco-friendly grooming providers, we help our clients build highly responsible lifestyle footprints for their animals. We view our organization not as an isolated commercial entity, but as a deeply integrated community hub that fosters responsible pet ownership education, shares vital regional health alerts regarding seasonal canine pathogens, and organizes collaborative neighborhood cleanup walks. Choosing us means joining a progressive, compassionate family movement dedicated to leaving a positive, lasting paw print on our shared world.</p>
+                </div>
+
+                <div class="text-block">
+                    <h3>Frequently Answered Care Dialogues</h3>
+                    <p><strong>How do you handle severe weather conditions?</strong> The well-being of your animal is always our primary directive. In moments of extreme heatwaves, frozen winter storms, or localized lightning events, outdoor excursions are intelligently abridged into rapid, sanitary elimination breaks, with the remaining scheduled time seamlessly transitioned indoors for intensive mental stimulation games, gentle massage, and focused affection sessions.</p>
+                    <p><strong>Can we arrange a consistent single caretaker for our timid pet?</strong> Absolutely. We recognize that continuity of care is paramount for building trust, particularly with animals navigating histories of rescue trauma or social apprehension. We strive to establish a primary and secondary caretaker rotation, introducing your pet to a limited, highly familiar faces to preserve behavioral comfort while ensuring flawless emergency backup coverage.</p>
+                    <p><strong>What is your dynamic matching process during onboarding?</strong> Every family path begins with a structured, complimentary in-home meet-and-greet sequence. This allow us to observe your animal in their organic element, converse directly regarding behavioral nuances, and pair you with a team member whose energy profile, specialized technical skill set, and scheduling compatibility line up with your pet's needs perfectly.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>The Daily Nuzzle</h5>
+                    <p>Redefining professional family pet care with unparalleled transparency, deep clinical knowledge, and genuine, heartfelt love.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contact Us</h5>
+                    <p><strong>Phone:</strong> (555) 839-2910<br>
+                    <strong>Email:</strong> care@dailynuzzle.com</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Our Headquarters</h5>
+                    <p>The Daily Nuzzle Inc.<br>
+                    1042 Whispering Pines Way, Suite B<br>
+                    Petaluma, CA 94952</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Daily Nuzzle. All rights reserved. Your pet's happy place, away from home.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
