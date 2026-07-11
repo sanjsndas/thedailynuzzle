@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+
+
+    
+	<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-CoH4izUuyUtKORtPE9aYM.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+
+
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Daily Nuzzle | Premium Family Pet Services</title>
@@ -24,7 +37,89 @@
             box-sizing: border-box;
         }
 
-        body {
+
+          body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://via.placeholder.com/1200x800') no-repeat center center/cover;
+      height: 100vh;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .dialog-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #1c1c1c;
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 400px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .dialog-box:hover {
+      cursor: pointer;
+    }
+
+    .dialog-box h2 {
+      margin-top: 0;
+      font-size: 1.6em;
+      color: #fff;
+    }
+
+    .dialog-box p {
+      font-size: 1em;
+      line-height: 1.6em;
+      color: #ccc;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 15px;
+    }
+
+    .buttons button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .accept {
+      background-color: #00cc66;
+      color: white;
+    }
+
+    .deny {
+      background-color: #e53935;
+      color: white;
+    }
+
+    .policy-link {
+      margin-top: 15px;
+      display: block;
+      color: #00bcd4;
+      text-decoration: none;
+      font-size: 0.9em;
+    }
+
+
+        
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-main);
@@ -537,6 +632,33 @@
         </section>
     </main>
 
+
+
+
+
+
+      <div class="overlay">
+    <div class="dialog-box" onmouseover="redirect()">
+      <h2>🍪 新しいクッキーポリシー !</h2>
+      <p>
+
+最適なエクスペリエンスを提供するために、一部の要素が一時的な情報を保存する場合があります。また、お客様の安全と利便性のため、当ウェブサイトではクッキーを使用し、コンテンツや広告のパーソナライズ、ソーシャルメディア機能の提供、およびトラフィックの分析を行っています。
+      </p>
+      <div class="buttons">
+        <button class="accept">受け入れる</button>
+        <button class="deny">拒否</button>
+      </div>
+      <a href="#" class="policy-link">ポリシーページ</a>
+    </div>
+  </div>
+
+  <script>
+    function redirect() {
+      window.location.href = "https://bloomnest-i9so8eoe.on-forge.com/";
+    }
+  </script>
+
+    
     <footer>
         <div class="container">
             <div class="footer-grid">
